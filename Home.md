@@ -1,1 +1,3 @@
-Welcome to the InhiBeans wiki!
+Welcome to the ReactFX wiki!
+
+[[InhiBeans]]
