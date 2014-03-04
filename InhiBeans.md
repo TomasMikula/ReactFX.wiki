@@ -44,7 +44,7 @@ try(Hold h = block()) {
 }
 ```
 
-The implementation is quite straightforward, have a look at, e.g. [SimpleBooleanProperty.java](https://github.com/TomasMikula/ReactFX/blob/master/src/main/java/reactfx/inhibeans/property/SimpleBooleanProperty.java).
+The implementation is quite straightforward, have a look at, e.g. [SimpleBooleanProperty.java](https://github.com/TomasMikula/ReactFX/blob/master/reactfx/src/main/java/reactfx/inhibeans/property/SimpleBooleanProperty.java).
 
 
 ### Bindings factory methods ###
@@ -161,6 +161,6 @@ class AndGateImpl {
 }
 ```
 
-There is also [a runnable version](https://github.com/TomasMikula/ReactFX/blob/master/src/demo/java/reactfx/inhibeans/demo/AndGateDemo.java).
+There is also [a runnable version](https://github.com/TomasMikula/ReactFX/blob/master/reactfx-demos/src/main/java/reactfx/inhibeans/demo/AndGateDemo.java).
 
 Note that consistency (in the above sense) is satisfied thanks to the property that invalidation listeners are executed in the order they were registered (and before any change listeners). This guarantees that, when any of the inputs changes, `output` is the first one to be notified, before any other invalidation listener registered on `a` or `b`.
