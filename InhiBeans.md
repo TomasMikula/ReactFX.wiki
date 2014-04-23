@@ -10,20 +10,20 @@ InhiBeans extend classes from `javafx.beans.*` and add these methods:
 
 ```java
 interface Observable extends javafx.beans.Observable {
-    Hold block();
+    Guard block();
     void blockWhile(Runnable);
     <T> T blockWhile(Supplier<T> f);
 }
 ```
 
-The `block()` method prevents notification of invalidation and change listeners. It returns an instance of `Hold` which is a handle to release the acquired block. After the returned hold is closed, notifications resume.
+The `block()` method prevents notification of invalidation and change listeners. It returns an instance of `Guard` which is a handle to release the acquired block. After the returned guard is closed, notifications resume.
 
 _Any_ number of notifications suppressed while blocked results in a _single_ notification when the block is released.
 
-`Hold` is an `AutoCloseable`, which makes it convenient to use in try-with-resources. In the following code snippet, property `p`'s invalidation and change notifications are guaranteed to resume even in case of an exception.
+`Guard` is an `AutoCloseable`, which makes it convenient to use in try-with-resources. In the following code snippet, property `p`'s invalidation and change notifications are guaranteed to resume even in case of an exception.
 
 ```java
-try(Hold h = p.block()) {
+try(Guard g = p.block()) {
     // stuff that causes multiple invalidations of p
     // and possibly throws an exception
 }
@@ -31,7 +31,7 @@ try(Hold h = p.block()) {
 
 `blockWhile(runnable);` is equivalent to
 ```java
-try(Hold h = block()) {
+try(Guard g = block()) {
     runnable.run();
 }
 ```
@@ -39,7 +39,7 @@ try(Hold h = block()) {
 and `T t = blockWhile(supplier);` is equivalent to
 ```java
 T t;
-try(Hold h = block()) {
+try(Guard g = block()) {
     t = supplier.get();
 }
 ```
@@ -149,10 +149,10 @@ class AndGateImpl {
 
     @Override
     public void setInputs(boolean a, boolean b) {
-        Hold hold = output.block(); // suppress notifications temporarily
+        Guard guard = output.block(); // suppress notifications temporarily
         this.a.set(a);
         this.b.set(b);
-        hold.close(); // continue delivering notifications
+        guard.close(); // continue delivering notifications
     }
 
     @Override public ObservableBooleanValue a() { return a; }
