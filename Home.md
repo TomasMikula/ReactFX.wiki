@@ -1,3 +1,2 @@
-Welcome to the ReactFX wiki!
-
-[[InhiBeans]]
+[[InhiBeans]]  
+[[Error Handling]]  
