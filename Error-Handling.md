@@ -49,8 +49,8 @@ The above is equivalent to
 
 ```java
 EventStream<T> stream = ...;
-stream.subscribe(evt -> doSomething(evt))
-    .and(stream.monitor(err -> handle(err)));
+stream.monitor(err -> handle(err))
+        .and(stream.subscribe(evt -> doSomething(evt)));
 ```
 
 #### Handle errors
