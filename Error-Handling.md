@@ -38,6 +38,21 @@ EventStream<U> mapped = stream.map(t -> f(t));
 
 `mapped` reports the same errors as `stream`, plus any errors thrown by its own subscribers or the function `f`.
 
+To observe both the events and the errors at once, there is a convenient method `watch()`:
+
+```java
+EventStream<T> stream = ...;
+stream.watch(evt -> doSomething(evt), err -> handle(err));
+```
+
+The above is equivalent to
+
+```java
+EventStream<T> stream = ...;
+stream.subscribe(evt -> doSomething(evt))
+    .and(stream.monitor(err -> handle(err)));
+```
+
 #### Handle errors
 
 To stop downstream propagation of errors, one uses the [`handleErrors(Consumer<Throwable>)`](http://www.reactfx.org/javadoc/org/reactfx/EventStream.html#handleErrors-java.util.function.Consumer-) method:
