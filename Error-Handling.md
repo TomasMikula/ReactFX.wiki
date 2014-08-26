@@ -38,20 +38,14 @@ EventStream<U> mapped = stream.map(t -> f(t));
 
 `mapped` reports the same errors as `stream`, plus any errors thrown by its own subscribers or the function `f`.
 
-To observe both the events and the errors at once, there is a convenient method `watch()`:
+To observe both the events and the errors at once, use the two-argument `subscribe` method:
 
 ```java
 EventStream<T> stream = ...;
-stream.watch(evt -> doSomething(evt), err -> handle(err));
+stream.subscribe(evt -> doSomething(evt), err -> handle(err));
 ```
 
-The above is equivalent to
-
-```java
-EventStream<T> stream = ...;
-stream.monitor(err -> handle(err))
-        .and(stream.subscribe(evt -> doSomething(evt)));
-```
+From version 1.4, single-argument `subscribe(subscriber)` is equivalent to `subscribe(subscriber, Throwable::printStackTrace)` in order not to silently ignore any errors.
 
 #### Handle errors
 
