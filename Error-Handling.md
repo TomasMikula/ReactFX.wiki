@@ -5,8 +5,6 @@ From version 1.2.0, ReactFX includes an error-reporting mechanism. This mechanis
 * Does not force the user to handle errors.
 * Stream combinators propagate errors.
 * Possible to cut off error propagation by explicitly handling the errors.
-* Possible to monitor errors on a stream without turning a lazily bound stream into an eagerly bound one.
-* Possible to transparently hook into errors flowing through any stream (e.g. stream that is in the middle of a stream chain).
 
 ### Usage
 
@@ -18,8 +16,6 @@ To observe errors of a stream, one uses the [`monitor(Consumer<Throwable>)`](htt
 EventStream<T> stream = ...;
 stream.monitor(error -> handle(error));
 ```
-
-Note that due to lazy nature of streams, a stream will only report errors if it also has at least one subscriber.
 
 Alternatively, one can use the [`errors()`](http://www.reactfx.org/javadoc/org/reactfx/EventStream.html#errors--) method to obtain a stream of errors reported by an event stream:
 
@@ -45,7 +41,15 @@ EventStream<T> stream = ...;
 stream.subscribe(evt -> doSomething(evt), err -> handle(err));
 ```
 
-From version 1.4, single-argument `subscribe(subscriber)` is equivalent to `subscribe(subscriber, Throwable::printStackTrace)` in order not to silently ignore any errors.
+From version 2.0, there is the `Subscriber` interface that handles both events and errors:
+
+```java
+EventStream<T> stream = ...;
+stream.subscribe(new Subscriber<T>() {
+    public void onEvent(T event) { /* handle event */ }
+    public void onError(Throwable e) { /* handle error */ }
+});
+```
 
 #### Handle errors
 
