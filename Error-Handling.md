@@ -10,14 +10,14 @@ From version 1.2.0, ReactFX includes an error-reporting mechanism. This mechanis
 
 #### Observe errors
 
-To observe errors of a stream, one uses the [`monitor(Consumer<Throwable>)`](http://www.reactfx.org/javadoc/org/reactfx/EventStream.html#monitor-java.util.function.Consumer-) method.
+To observe errors of a stream, one uses the [`monitor(Consumer<Throwable>)`](http://www.reactfx.org/javadoc/stable/org/reactfx/EventStream.html#monitor-java.util.function.Consumer-) method.
 
 ```java
 EventStream<T> stream = ...;
 stream.monitor(error -> handle(error));
 ```
 
-Alternatively, one can use the [`errors()`](http://www.reactfx.org/javadoc/org/reactfx/EventStream.html#errors--) method to obtain a stream of errors reported by an event stream:
+Alternatively, one can use the [`errors()`](http://www.reactfx.org/javadoc/stable/org/reactfx/EventStream.html#errors--) method to obtain a stream of errors reported by an event stream:
 
 ```java
 EventStream<T> stream = ...;
@@ -53,7 +53,7 @@ stream.subscribe(new Subscriber<T>() {
 
 #### Handle errors
 
-To stop downstream propagation of errors, one uses the [`handleErrors(Consumer<Throwable>)`](http://www.reactfx.org/javadoc/org/reactfx/EventStream.html#handleErrors-java.util.function.Consumer-) method:
+To stop downstream propagation of errors, one uses the [`handleErrors(Consumer<Throwable>)`](http://www.reactfx.org/javadoc/stable/org/reactfx/EventStream.html#handleErrors-java.util.function.Consumer-) method:
 
 ```java
 EventStream<T> stream = ...;
@@ -64,7 +64,7 @@ Here, `handled` does not propagate any errors reported by `stream`. It may still
 
 #### Materialize errors
 
-[`materializeErrors()`](http://www.reactfx.org/javadoc/org/reactfx/EventStream.html#materializeErrors--) makes errors reported by a stream explicit by turning them into valid events emitted by the returned stream:
+[`materializeErrors()`](http://www.reactfx.org/javadoc/stable/org/reactfx/EventStream.html#materializeErrors--) makes errors reported by a stream explicit by turning them into valid events emitted by the returned stream:
 
 
 ```java
