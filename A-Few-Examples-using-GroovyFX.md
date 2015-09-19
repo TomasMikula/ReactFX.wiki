@@ -1,4 +1,4 @@
-Below are examples using GroovyFX and Groovy to make things more concise. I didn't get around to building an EventStream that does super complex things that would be difficult to implement using only ChangeListeners, but it shouldn't be too hard for anyone to follow and get the general idea for this library can aid them.
+Below are examples using GroovyFX and Groovy to make things more concise. I didn't get around to building an EventStream that does super complex things that would be difficult to implement using only ChangeListeners, but it shouldn't be too hard for anyone to follow along and get a general idea for how this library can aid them.
 
 ````groovy
 import javafx.beans.property.SimpleBooleanProperty
