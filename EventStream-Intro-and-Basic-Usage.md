@@ -25,7 +25,7 @@ Writing the above code with `EventStream` objects is not only possible but easy.
 
 Through examples, this section introduces the most basic things that one needs to know about `EventStream` objects and how to use them properly.
 
-##How to create an EventStream
+##Creating an EventStream
 
 Although there are various ways to create an `EventStream`, the most simple one is using the `EventStreams` class. __Note the difference:__ `EventStream` is the _actual_ Stream object; `EventStreams` is a class with _factory methods_ used to create an `EventStream` object. For example, mouse clicks:
 ````java
@@ -44,9 +44,18 @@ public void start(Stage primaryStage) {
 
 The above assignment should be read as "every time the user clicks on scene, `sceneClicks` will emit that MouseEvent as an Event."
 
+##EventStream Composition
+
+Once an EventStream is created, one can use it to create additional EventStream objects through a process called "composition." Returning to our previous example, knowing when a user clicks is useful. However, what if one only wants to know the `x` and `y` coordinates of that mouse click? This is where composition comes into play:
+````java
+// Read: when sceneClicks emits a MouseEvent, clickCoordinates will emit 
+//   a Point2D object that is constructed using the MouseEvent's coordinates.
+EventStream<Point2D> clickCoordinates = sceneClicks.map(event -> new Point2D(event.getX(), event.getY());
+````
+
 ##EventStreams and Memory Leaks
 
-Now that we've shown a basic example of how to create an `EventStream`, what does one do with it?
+Now that we've shown a basic example of how to create and compose an `EventStream`, what does one do with it?
 
 ###Subscribing to an EventStream
 
@@ -54,6 +63,11 @@ When an `EventStream` emits a new Event, one needs to be notified. This is calle
 ````java
 // Read: every time sceneClicks emits an event, print it
 sceneClicks.subscribe(click -> System.out.println("Mouse was clicked: " + click.toString());
+
+Rectangle rectangle = new Rectangle();
+// Read: every time clickCoordinates emits an event, relocate rectangle's top-left corner
+//   to that click location.
+clickCoordinates.subscribe(point -> rectangle.relocate(point.getX(), point.getY());
 ````
 
 ###Preventing Memory Leaks
