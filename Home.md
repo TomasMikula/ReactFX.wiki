@@ -3,4 +3,6 @@
 [[ReactFX vs ReactiveX]]  
 
 EventStream Overview:
-- [EventStream Intro and Basic Usage](https://github.com/TomasMikula/ReactFX/wiki/EventStream---Intro-and-Basic-Usage#introduction---what-is-an-eventstream-and-why-use-it)
+- [[EventStream Intro and Basic Usage]]
+
+For those who want a more in-depth explanation of the Reactive Programming Paradigm and streams in general, see [[Helpful Reactive Programming Resources]]
