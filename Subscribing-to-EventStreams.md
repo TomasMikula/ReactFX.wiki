@@ -1,4 +1,4 @@
-This page assumes that the reader has already read [[EventStreams Intro and Basic Usage]] and is thus familiar with basic EventStream knowledge.
+This page assumes that the reader has already read [[EventStream Intro and Basic Usage]] and is thus familiar with basic EventStream knowledge.
 
 ##Purpose
 
