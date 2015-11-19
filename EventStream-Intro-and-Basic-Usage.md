@@ -1,4 +1,9 @@
-#Introduction - What is an EventStream and why use it?
+#Introduction
+
+EventStreams come from the Reactive Programming Paradigm. This page should give enough explanation for one to understand how to use EventStream in their code without knowing too much about the paradigm. However, if one is unfamiliar with the paradigm and wants a more in-depth explanation, see [[Helpful Reactive Programming Resources]].
+
+##What is an EventStream and why use it?
+
 JavaFX has a representation of a _time-varying value_, namely [ObservableValue](https://docs.oracle.com/javase/8/javafx/api/javafx/beans/value/ObservableValue.html). ObservableValue holds a value at any point in time. This value can be requested with [getValue()](https://docs.oracle.com/javase/8/javafx/api/javafx/beans/value/ObservableValue.html#getValue--).
 
 Events, on the other hand, are _ephemeral_—they come and go. You can only be notified of an event when it occurs;—it does not make sense to ask the event stream about the _"current event"_.
@@ -38,7 +43,6 @@ public void start(Stage primaryStage) {
 ````
 
 The above assignment should be read as "every time the user clicks on scene, `sceneClicks` will emit that MouseEvent as an Event."
-
 
 ##EventStreams and Memory Leaks
 
@@ -87,7 +91,7 @@ Subscription subscription = clicks.subscribe(click -> System.out.println("Mouse 
 subscription.unsubscribe();
 ````
 
-##Managing Subscriptions
+###Managing Subscriptions
 Forgetting to manage the returned `Subscription` object will certainly create a memory leak. So, every time something subscribes to an EventStream, its returned `Subscription` object needs to be stored for later unsubscribing. Now, one might think naïvely that they should do the following:
 ````java
 class SomeClass {
