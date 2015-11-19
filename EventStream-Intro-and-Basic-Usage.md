@@ -163,7 +163,8 @@ class SomeClass {
 class SomeClass {
     Subscription subscription
 
-    SomeClass(EventStream<?> one, EventStream<?> two, EventStream<?> three, EventStream<?> four, EventStream<?> five) {
+    SomeClass(EventStream<?> one, EventStream<?> two, 
+              EventStream<?> three, EventStream<?> four, EventStream<?> five) {
         subscription = Subscription.multi(
             one.subscribe(/* stuff */),
             two.subscribe(/* stuff */),
