@@ -1,0 +1,5 @@
+For those who are unfamiliar with Reactive Programming, see the below resources:
+- [The Introduction to Reactive Programming you've been missing](https://gist.github.com/staltz/868e7e9bc2a7b8c1f754)
+- [The Difference between Cold and Hot Observables](https://github.com/Reactive-Extensions/RxJS/blob/master/doc/gettingstarted/creating.md#cold-vs-hot-observables). This is a very important distinction that needs to be understood.
+- ["Marble Diagrams"](http://reactivex.io/documentation/operators/repeat.html) are diagrams that show how an Event starts from its initial Stream, gets manipulated in various ways by other streams, and is finally emitted by the final Stream. One should visualize EventStreams like a marble diagram.
+- Coursera's [Principles of Reactive Programming](https://www.coursera.org/course/reactive) MOOC.
