@@ -1,5 +1,3 @@
-##How to compose an EventStream _well_
-
 ###The Process
 It's easy to compose EventStream objects. That doesn't mean one will do it **well**. Here's the process one should follow to compose one well:
 
