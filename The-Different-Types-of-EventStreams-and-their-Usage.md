@@ -1,3 +1,7 @@
+#Diagram showing EventStream "Ecosystem"
+
+![EventStream "Ecosystem"](https://cloud.githubusercontent.com/assets/8413037/11292293/bb84d8d4-8f00-11e5-930a-f1f8bdcf9f88.jpg)
+
 #Various ways to create an EventStream...
 ###...Using the factory methods from `EventStreams`
 - Time-related:
@@ -14,7 +18,7 @@
 
 - Other
  - eventsOf()
- - never()
+ - never() - not shown in diagram
 
 ###...using EventSource
  - new EventSource()
@@ -23,5 +27,3 @@
  - valuesOf()
  - changesOf()
  - invalidationsOf()
-
-#Diagram showing EventStream "Ecosystem"
