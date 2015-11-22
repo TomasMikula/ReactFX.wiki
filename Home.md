@@ -4,8 +4,8 @@ ReactFX Overview:
  - [[EventStream Intro and Basic Usage]] - If new to ReactFX's EventStreams, start here
  - [[Subscribing to EventStreams]]
  - [[How to Compose an EventStream Well]]
- - [[Error Handling]] - Help for debugging EventStreams
  - [[The Different Types of EventStreams and their Usage]] - TODO
-- Other
- - [[InhiBeans]]
 - [[Helpful Reactive Programming Resources]] - For those who want a more in-depth explanation of the Reactive Programming Paradigm and streams in general, see 
+- Obsolete
+ - [[InhiBeans]]
+ - [[Error Handling]] - Help for debugging EventStreams
