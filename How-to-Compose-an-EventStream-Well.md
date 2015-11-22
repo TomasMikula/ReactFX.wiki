@@ -105,30 +105,35 @@ Why not simplify it? Let's map `combo` to the correct Paint:
 ````java
 EventStream<Paint> fillChanger = combo
     .map(tuple4 -> {
-         boolean hovering = tuple4.get1();
-         boolean controlPressed = tuple4.get2();
-         boolean shiftPressed = tuple4.get3();
-         boolean transferEnabled = tuple4.get4();
+        boolean hovering = tuple4.get1();
+        boolean controlPressed = tuple4.get2();
+        boolean shiftPressed = tuple4.get3();
+        boolean transferEnabled = tuple4.get4();
     
-         if (!hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
-             // scenario 1
-             return Color.RED;
-         } else if (hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
-             // scenario 2
-             return Color.YELLOW;
-         } else if (hovering && controlPressed && !shiftPressed && !transferEnabled;) {
-             // scenario 3
-             return Color.WHITE;
-         } else if (hovering && !controlPressed && shiftPressed && transferEnabled;) {
-             // scenario 4
-             return Color.GRAY;
-         } else if (hovering && controlPressed && shiftPressed && transferEnabled;) {
-             // scenario 5
-             return Color.PURPLE;
-         } else if (hovering && controlPressed && shiftPressed && !transferEnabled;) {
-             // scenario 6
-             return Color.MAROON;
-         });
+        if (!hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
+            // scenario 1
+            return Color.RED;
+        } else if (hovering) {
+            if (!controlPressed && !shiftPressed && !transferEnabled;) {
+                // scenario 2
+                return Color.YELLOW;
+            } else if (controlPressed && !shiftPressed && !transferEnabled;) {
+                // scenario 3
+                return Color.WHITE;
+            } else if (!controlPressed && shiftPressed && transferEnabled;) {
+                // scenario 4
+                return Color.GRAY;
+            } else if (controlPressed && shiftPressedO {
+                if (transferEnabled) {
+                    // scenario 5
+                    return Color.PURPLE;
+                } else {
+                    // scenario 6
+                    return Color.MAROON;
+                }
+           }
+       }
+    });
 ````
 
 Not only is that less code, it's also easier to read. However, this could be further simplified. Let's remove `fillChanger` entirely:
@@ -242,30 +247,35 @@ EventStream<Tuple4<Boolean, Boolean, Boolean, Boolean> combo = EventStreams
 // map combo to Paint values, feed them to rectangle, and manage the returned Subscription:
 Subscription filler = combo
     .map(tuple4 -> {
-         boolean hovering = tuple4.get1();
-         boolean controlPressed = tuple4.get2();
-         boolean shiftPressed = tuple4.get3();
-         boolean transferEnabled = tuple4.get4();
+        boolean hovering = tuple4.get1();
+        boolean controlPressed = tuple4.get2();
+        boolean shiftPressed = tuple4.get3();
+        boolean transferEnabled = tuple4.get4();
     
-         if (!hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
-             // scenario 1
-             return Color.RED;
-         } else if (hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
-             // scenario 2
-             return Color.YELLOW;
-         } else if (hovering && controlPressed && !shiftPressed && !transferEnabled;) {
-             // scenario 3
-             return Color.WHITE;
-         } else if (hovering && !controlPressed && shiftPressed && transferEnabled;) {
-             // scenario 4
-             return Color.GRAY;
-         } else if (hovering && controlPressed && shiftPressed && transferEnabled;) {
-             // scenario 5
-             return Color.PURPLE;
-         } else if (hovering && controlPressed && shiftPressed && !transferEnabled;) {
-             // scenario 6
-             return Color.MAROON;
-         })
+        if (!hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
+            // scenario 1
+            return Color.RED;
+        } else if (hovering) {
+            if (!controlPressed && !shiftPressed && !transferEnabled;) {
+                // scenario 2
+                return Color.YELLOW;
+            } else if (controlPressed && !shiftPressed && !transferEnabled;) {
+                // scenario 3
+                return Color.WHITE;
+            } else if (!controlPressed && shiftPressed && transferEnabled;) {
+                // scenario 4
+                return Color.GRAY;
+            } else if (controlPressed && shiftPressedO {
+                if (transferEnabled) {
+                    // scenario 5
+                    return Color.PURPLE;
+                } else {
+                    // scenario 6
+                    return Color.MAROON;
+                }
+           }
+       }
+    })
     .feedTo(rectangle.fillProperty());
 
 // Now that everything is set up, push the initial "false" value 
