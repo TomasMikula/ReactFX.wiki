@@ -131,9 +131,9 @@ EventStream<Paint> fillChanger = combo
          });
 ````
 
-Not only is that less code, it's also easier to read. However, this could be further simplified. Let's remove fillChanger entirely:
+Not only is that less code, it's also easier to read. However, this could be further simplified. Let's remove `fillChanger` entirely:
 ````java
-combo
+Subscription filler = combo
     .map(tuple4 -> { /* if-condition-then-Color code... */ })
     .feedTo(rectangle.fillProperty());
 ````
