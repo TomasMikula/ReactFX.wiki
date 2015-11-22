@@ -1,3 +1,4 @@
+#Guidelines
 ###The Process
 It's easy to compose EventStream objects. That doesn't mean one will do it **well**. Here's the process one should follow to compose one well:
 
@@ -27,8 +28,8 @@ It's easy to compose EventStream objects. That doesn't mean one will do it **wel
 
     Let's say the initial event that gets emitted is the highest part of the stream and the subscription is the lowest part of the stream. If the pathway that an Event will follow has a `conditionOn()` gate somewhere in it, that gate should be as high up the stream as possible. This will prevent unneeded code from running, which wastes time.
 
-## Some Examples
-###Example 1 - Changing a Rectangle's Fill Color
+# Some Examples
+##Example 1 - Changing a Rectangle's Fill Color
 
 I want a rectangle to change its fill based on a few situations:
 
@@ -41,7 +42,7 @@ Scenario # | Fill Color | Mouse Hovering over Rectangle? | ControlDown? | ShiftD
 5 | Purple | Y | Y | Y | N
 6 | Maroon | Y | Y | Y | Y
 
-What would the final EventStream be? 
+**What would the final EventStream be?**
 
 An EventStream that feeds its Paint events into rectangle's fill property. (Shape's fill property takes a Paint argument).
 
@@ -51,7 +52,9 @@ EventStream<Paint> fillChanger = // code...
 Subscription filler = fillChanger.feedTo(rectangle.fillProperty());
 ````
 
-What is the final stream's dependencies? 
+**What is the final stream's dependencies?**
+
+###Example 1's Dependencies: The Naive Approach
 
 One way is to say it has 6, one for each scenario. In that case, the final stream would merge all 6 scenario streams, so that `fillChanger` emits the same event as any of its the scenario EventStreams:
 ````java
@@ -60,7 +63,7 @@ EventStream<Paint> fillChanger = EventStreams
 Subscription filler = fillChanger.feedTo(rectangle.fillProperty());
 ````
 
-How would each of these need to be constructed then?
+**How would each of these need to be constructed then?**
 
 Looking at `scenario1`...`scenario6`, all of them share the same conditions: hovering? controlPressed? shiftPressed? transferEnabled? Thus, all of them have the same dependencies but emit different Colors when certain booleans are true and others are false. So, let's assume that such an EventStream with these dependencies called `combo` exists:
 ````java
@@ -94,7 +97,51 @@ EventStream<Paint> scenario6 = combo
     .map(x -> Color.MAROON);
 ````
 
-Now the scenarios are all initialized, but what about their dependency `combo`? How does it get constructed?
+###Example 1's Dependencies: The Less Boilerplate Approach
+
+Let's be honest, the above code is nothing more than taking `combo` and running a few if-condition-then-Color statements.
+
+Why not simplify it? Let's map `combo` to the correct Paint:
+````java
+EventStream<Paint> fillChanger = combo
+    .map(tuple4 -> {
+         boolean hovering = tuple4.get1();
+         boolean controlPressed = tuple4.get2();
+         boolean shiftPressed = tuple4.get3();
+         boolean transferEnabled = tuple4.get4();
+    
+         if (!hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
+             // scenario 1
+             return Color.RED;
+         } else if (hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
+             // scenario 2
+             return Color.YELLOW;
+         } else if (hovering && controlPressed && !shiftPressed && !transferEnabled;) {
+             // scenario 3
+             return Color.WHITE;
+         } else if (hovering && !controlPressed && shiftPressed && transferEnabled;) {
+             // scenario 4
+             return Color.GRAY;
+         } else if (hovering && controlPressed && shiftPressed && transferEnabled;) {
+             // scenario 5
+             return Color.PURPLE;
+         } else if (hovering && controlPressed && shiftPressed && !transferEnabled;) {
+             // scenario 6
+             return Color.MAROON;
+         });
+````
+
+Not only is that less code, it's also easier to read. However, this could be further simplified. Let's remove fillChanger entirely:
+````java
+combo
+    .map(tuple4 -> { /* if-condition-then-Color code... */ })
+    .feedTo(rectangle.fillProperty());
+````
+
+###EventStream Dependencies: Composing `combo`
+
+**What about the dependency `combo`? How does it get constructed?**
+
 Since `combo` is a Tuple4 of Booleans, it would need to combine 4 EventStreams:
 ````java
 // hovers is a "leaf!"
@@ -108,7 +155,7 @@ EventStream<Boolean> transferValues = // code
 
 combo = EventStreams.combine(hovers, controlPresses, shiftPresses, transferValues);
 ````
-How would transferValues need to be constructed? Notice that it is also a "leaf."
+**How would transferValues need to be constructed?** Notice that it is also a "leaf."
 ````java
 // if using a SimpleBooleanProperty
 SimpleBooleanProperty transferEnabled = new SimpleBooleanProperty(false);
@@ -120,7 +167,7 @@ EventStream<Boolean> transferValues = transferEnabled.values();
 
 ````
 
-Now how about the `controlPresses` and `shiftPresses` EventStreams? How would they need to be constructed?
+**Now how about the `controlPresses` and `shiftPresses` EventStreams? How would they need to be constructed?**
 ````java
 EventStream<KeyEvent> keyPressedOrReleased = // code
 
@@ -192,44 +239,34 @@ EventStream<Boolean> transferValues = EventStreams.valuesOf(transferEnabled);
 EventStream<Tuple4<Boolean, Boolean, Boolean, Boolean> combo = EventStreams
     .combine(hovers, controlPresses, shiftPresses, transferValues);
 
-// use combo to set up scenarios 1-6
-EventStream<Paint> scenario1 = combo
-    .filter(tuple4 -> {
-        boolean hovering = tuple4.get1();
-        boolean controlPressed = tuple4.get2();
-        boolean shiftPressed = tuple4.get3();
-        boolean transferEnabled = tuple4.get4();
-
-        return !hovering && !controlPressed && !shiftPressed && !transferEnabled;
-     })
-    .map(x -> Color.RED);
-
-EventStream<Paint> scenario2 = combo
-    .filter(t -> t.get1() && !t.get2() && !t.get3() && !t.get4())
-    .map(x -> Color.YELLOW);
-
-EventStream<Paint> scenario3 = combo
-    .filter(t -> t.get1() && t.get2() && !t.get3() && !t.get4())
-    .map(x -> Color.WHITE);
-
-EventStream<Paint> scenario4 = combo
-    .filter(t -> t.get1() && !t.get2() && t.get3() && t.get4())
-    .map(x -> Color.GRAY);
-
-EventStream<Paint> scenario5 = combo
-    .filter(t -> t.get1() && t.get2() && t.get3() && !t.get4())
-    .map(x -> Color.PURPLE);
-
-EventStream<Paint> scenario6 = combo
-    .filter(t -> t.get1() && t.get2() && t.get3() && t.get4())
-    .map(x -> Color.MAROON);
-
-// merge all scenarios into one EventStream
-EventStream<Paint> fillChanger = EventStreams
-    .merge(scenario1, scenario2, scenario3, scenario4, scenario5, scenario6)
-
-// feed values to rectangle and manage its returned Subscription
-Subscription filler = fillChanger.feedTo(rectangle.fillProperty());
+// map combo to Paint values, feed them to rectangle, and manage the returned Subscription:
+Subscription filler = combo
+    .map(tuple4 -> {
+         boolean hovering = tuple4.get1();
+         boolean controlPressed = tuple4.get2();
+         boolean shiftPressed = tuple4.get3();
+         boolean transferEnabled = tuple4.get4();
+    
+         if (!hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
+             // scenario 1
+             return Color.RED;
+         } else if (hovering && !controlPressed && !shiftPressed && !transferEnabled;) {
+             // scenario 2
+             return Color.YELLOW;
+         } else if (hovering && controlPressed && !shiftPressed && !transferEnabled;) {
+             // scenario 3
+             return Color.WHITE;
+         } else if (hovering && !controlPressed && shiftPressed && transferEnabled;) {
+             // scenario 4
+             return Color.GRAY;
+         } else if (hovering && controlPressed && shiftPressed && transferEnabled;) {
+             // scenario 5
+             return Color.PURPLE;
+         } else if (hovering && controlPressed && shiftPressed && !transferEnabled;) {
+             // scenario 6
+             return Color.MAROON;
+         })
+    .feedTo(rectangle.fillProperty());
 
 // Now that everything is set up, push the initial "false" value 
 //    so combo emits its events upon program start
