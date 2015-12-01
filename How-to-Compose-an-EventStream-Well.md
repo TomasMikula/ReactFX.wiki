@@ -188,7 +188,7 @@ EventStream<Boolean> shiftPresses = keyPressedOrReleased
 
 Remember that when `EventStreams.combine(args...)` is used, the returned `EventStream<Tuple#<A, B, C...>>` cannot emit its event until all of the EventStreams upon which it relies emit at least one event. What would happen if the user started the program, hovered over the rectangle, and never pressed the control or shift keys? Absolutely NOTHING! `combo` wouldn't emit an event, which means the fill of rectangle wouldn't be changed.
 
-Thus, `combo` won't emit an event until the user presses control and shift at least once. So let's fix it with a `DefaultEventStream`.
+Thus, `combo` won't emit an event until the user presses control and shift at least once. So let's fix it by further composing using `withDefaultEvent`.
 ````java
 EventStream<KeyEvent> keyPressedOrReleased = // code
 
