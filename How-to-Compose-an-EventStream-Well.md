@@ -188,25 +188,18 @@ EventStream<Boolean> shiftPresses = keyPressedOrReleased
 
 Remember that when `EventStreams.combine(args...)` is used, the returned `EventStream<Tuple#<A, B, C...>>` cannot emit its event until all of the EventStreams upon which it relies emit at least one event. What would happen if the user started the program, hovered over the rectangle, and never pressed the control or shift keys? Absolutely NOTHING! `combo` wouldn't emit an event, which means the fill of rectangle wouldn't be changed.
 
-Thus, `combo` won't emit an event until the user presses control and shift at least once. So how do we fix that? Here's one workaround:
+Thus, `combo` won't emit an event until the user presses control and shift at least once. So let's fix it with a `DefaultEventStream`.
 ````java
 EventStream<KeyEvent> keyPressedOrReleased = // code
 
-EventStream<Boolean> controlKeys = keyPressedOrReleased
+EventStream<Boolean> controlPresses = keyPressedOrReleased
     .filter(key -> key.getCode().equals(KeyCode.CONTROL))
-    .map(key -> key.controlDown);
-EventStream<Boolean> shiftKeys = keyPressedOrReleased
+    .map(key -> key.controlDown)
+    .withDefaultEvent(false);
+EventStream<Boolean> shiftPresses = keyPressedOrReleased
     .filter(key -> key.getCode().equals(KeyCode.SHIFT))
-    .map(key -> key.controlDown);
-
-// create an EventSource that is merged with the above two EventStreams.
-//   Then just push an initial "false" value later in the code.
-EventStream<Boolean> initialValue = new EventSource();
-EventStream<Boolean> controlPresses = EventStreams.merge(initialValue, controlKeys);
-EventStream<Boolean> shiftPresses = EventStreams.merge(initialValue, shiftKeys);
-
-// Later on in the code, initialValue will push "false"
-//    initialValue.push(false);
+    .map(key -> key.controlDown)
+    .withDefaultEvent(false);
 ````
 
 Every recursive dependency has now been taken care of except for `keyPressedOrReleased`. So, let's construct that:
@@ -224,16 +217,14 @@ EventStream<KeyEvent> keyReleased = EventStreams.eventsOf(scene, KeyEvent.KEY_RE
 EventStream<KeyEvent> keyPressedOrReleased = EventStreams.merge(keyPressed, keyReleased);
 
 // set up combo's dependencies
-EventStream<Boolean> controlKeys = keyPressedOrReleased
+EventStream<Boolean> controlPresses = keyPressedOrReleased
     .filter(key -> key.getCode().equals(KeyCode.CONTROL))
-    .map(key -> key.controlDown);
-EventStream<Boolean> shiftKeys = keyPressedOrReleased
+    .map(key -> key.controlDown)
+    .withDefaultEvent(false);
+EventStream<Boolean> shiftPresses = keyPressedOrReleased
     .filter(key -> key.getCode().equals(KeyCode.SHIFT))
-    .map(key -> key.controlDown);
-
-EventStream<Boolean> initialValue = new EventSource();
-EventStream<Boolean> controlPresses = EventStreams.merge(initialValue, controlKeys);
-EventStream<Boolean> shiftPresses = EventStreams.merge(initialValue, shiftKeys);
+    .map(key -> key.controlDown)
+    .withDefaultEvent(false);
 
 EventStream<Boolean> hovers = EventStreams.valuesOf(rectangle.hoverProperty());
 
@@ -277,8 +268,4 @@ Subscription filler = combo
        }
     })
     .feedTo(rectangle.fillProperty());
-
-// Now that everything is set up, push the initial "false" value 
-//    so combo emits its events upon program start
-initialValue.push(false);
 ````
