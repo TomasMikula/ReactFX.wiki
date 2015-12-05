@@ -178,3 +178,21 @@ class SomeClass {
     }
 }
 ````
+
+##Debugging EventStreams using `hook()`
+
+As one creates and composes `EventStream` objects, the "route" Event(s) take may get longer and more complex. ("Route" here describes the path Event(s) take, starting with the initial Event(s) emitted, continuing with the changes, modifications, or manipulations said Event(s) undergo, and ending with their emission from the final `EventStream` object to that stream's subscribers.)
+
+To debug an EventStream, use the `hook()` method:
+````java
+EventStream<KeyEvent> keyPressed = EventStreams.eventsOf(scene, KeyEvent.KEY_PRESSED);
+Subscription sub = keypressed
+    .hook(e -> System.out.println("Key Pressed Event: " + e.toString());
+    .subscribe(e -> moveRectangleToPoint(e.getX(), e.getY());
+
+Subscription mappedSub = keyPressed
+    .map(e -> e.getText())
+    .hook(key -> System.out.println("User pressed: " + key))
+    .filter(key -> key.isDigitKey())
+    .feedTo(phoneNumberTextField.textProperty());
+````
