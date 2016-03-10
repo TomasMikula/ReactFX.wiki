@@ -74,7 +74,7 @@ IntegerProperty intProp = new SimpleIntegerProperty(4);
 Var<Integer> intVar = Var.newSimpleVar(4);
 
 // use EventStreams to feed the two properties values into one another when any one of them changes.
-Subscription simulatedBidirectionalBinding = Subscription.combine(
+Subscription simulatedBidirectionalBinding = Subscription.multi(
     Val.wrap(intProp).values().feedTo(intVar),
     intVar.values().feedTo(intProp)
 );
