@@ -5,6 +5,9 @@ ReactFX Overview:
  - [[Subscribing to EventStreams]]
  - [[How to Compose an EventStream Well]]
  - [[The Different Types of EventStreams and their Usage]] - TODO
+- Val and Var - a better ObservableValue
+ - [[An Intro to Val and Var]]
+ - [[Creating a Val or Var Instance]]
 - [[Helpful Reactive Programming Resources]] - For those who want a more in-depth explanation of the Reactive Programming Paradigm and streams in general.
 - Obsolete
  - [[InhiBeans]]
