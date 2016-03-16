@@ -4,7 +4,7 @@ ReactFX Overview:
  - [[EventStream Intro and Basic Usage]] - If new to ReactFX's EventStreams, start here
  - [[Subscribing to EventStreams]]
  - [[How to Compose an EventStream Well]]
- - [[The StateMachine A Builder of Complex EventStreams]]
+ - [[The StateMachine: A Builder of Complex EventStreams]]
  - [[The Different Types of EventStreams and their Usage]] - TODO
 - Val and Var - a better ObservableValue
  - [[An Intro to Val and Var]]
