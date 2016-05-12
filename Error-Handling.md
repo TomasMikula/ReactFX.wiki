@@ -1,3 +1,5 @@
+# Note: This page is obsolete. Please see the [Home Page](https://github.com/TomasMikula/ReactFX/wiki/)
+
 From version 1.2.0, ReactFX includes an error-reporting mechanism. This mechanism is used to report errors thrown by user-provided functions, such as a subscriber, a function passed to `map()`, etc.
 
 ### Properties
