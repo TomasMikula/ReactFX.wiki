@@ -1,3 +1,5 @@
+# Note: This page is obsolete. Please see the [Home Page](https://github.com/TomasMikula/ReactFX/wiki/)
+
 InhiBeans are extensions of bindings and properties from `javafx.beans.*` that help prevent redundant invalidations and recalculations.
 
 When there is a network of bound values, it often happens that a _single_ user action on one end of the network results in a _succession_ of changes of a value on the other end of the network. Most of the time, redundant invalidation and change events do not cause problems, but they can come with a performance penalty if the attached listeners eagerly perform expensive computations. InhiBeans help inhibit this invalidation madness.
