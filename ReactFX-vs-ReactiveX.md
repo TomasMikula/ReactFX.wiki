@@ -6,7 +6,7 @@ The key difference from ReactiveX is that event propagation in ReactFX is (almos
 
 This is consistent with change propagation in JavaFX bindings.
 
-Synchronous event propagation allows for more coordination between event streams, which in the end gives tools to eliminate _glitches_ (temporary inconsistencies in observable state). With ReactiveX, one has to settle for _eventual consistency_, which in the context of UI programming would result in UI glitches.
+Synchronous event propagation allows for more coordination between event streams, which reduces the number of _glitches_ (temporary inconsistencies in observable state). With ReactiveX, one has to settle for _eventual consistency_, which in the context of UI programming would frequently result in UI glitches.
 
 The only exceptions to synchronous event propagation are asynchronous operations like [await](http://www.reactfx.org/javadoc/stable/org/reactfx/CompletionStageStream.html#await--), [successionEnds](http://www.reactfx.org/javadoc/stable/org/reactfx/EventStream.html#successionEnds-java.time.Duration-) or [threadBridge](http://www.reactfx.org/javadoc/stable/org/reactfx/EventStream.html#threadBridge-java.util.concurrent.Executor-java.util.concurrent.Executor-).
 
