@@ -1,15 +1,15 @@
 ReactFX Overview:
 - [[ReactFX vs ReactiveX]]
 - EventStreams
- - [[EventStream Intro and Basic Usage]] - If new to ReactFX's EventStreams, start here
- - [[Subscribing to EventStreams]]
- - [[How to Compose an EventStream Well]]
- - [[The StateMachine: A Builder of Complex EventStreams]]
- - [[The Different Types of EventStreams and their Usage]] - TODO
+  - [[EventStream Intro and Basic Usage]] - If new to ReactFX's EventStreams, start here
+  - [[Subscribing to EventStreams]]
+  - [[How to Compose an EventStream Well]]
+  - [[The StateMachine: A Builder of Complex EventStreams]]
+  - [[The Different Types of EventStreams and their Usage]] - TODO
 - Val and Var - a better ObservableValue
- - [[An Intro to Val and Var]]
- - [[Creating a Val or Var Instance]]
+  - [[An Intro to Val and Var]]
+  - [[Creating a Val or Var Instance]]
 - [[Helpful Reactive Programming Resources]] - For those who want a more in-depth explanation of the Reactive Programming Paradigm and streams in general.
 - Obsolete
- - [[InhiBeans]]
- - [[Error Handling]] - Help for debugging EventStreams
+  - [[InhiBeans]]
+  - [[Error Handling]] - Help for debugging EventStreams
