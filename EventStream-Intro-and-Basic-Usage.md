@@ -1,8 +1,8 @@
-#Introduction
+# Introduction
 
 EventStreams come from the Reactive Programming Paradigm. This page should give enough explanation for one to understand how to use EventStream in their code without knowing too much about the paradigm. However, if one is unfamiliar with the paradigm and wants a more in-depth explanation, see [[Helpful Reactive Programming Resources]].
 
-##What is an EventStream and why use it?
+## What is an EventStream and why use it?
 
 JavaFX has a representation of a _time-varying value_, namely [ObservableValue](https://docs.oracle.com/javase/8/javafx/api/javafx/beans/value/ObservableValue.html). ObservableValue holds a value at any point in time. This value can be requested with [getValue()](https://docs.oracle.com/javase/8/javafx/api/javafx/beans/value/ObservableValue.html#getValue--).
 
@@ -21,11 +21,11 @@ For example, using `ChangeListeners`, `EventHandlers`, and everything else the J
 
 Writing the above code with `EventStream` objects is not only possible but easy.
 
-#The Basics
+# The Basics
 
 Through examples, this section introduces the most basic things that one needs to know about `EventStream` objects and how to use them properly.
 
-##Creating an EventStream
+## Creating an EventStream
 
 Although there are various ways to create an `EventStream`, the most simple one is using the `EventStreams` class. __Note the difference:__ `EventStream` is the _actual_ Stream object; `EventStreams` is a class with _factory methods_ used to create an `EventStream` object. For example, mouse clicks:
 ````java
@@ -44,7 +44,7 @@ public void start(Stage primaryStage) {
 
 The above assignment should be read as "every time the user clicks on scene, `sceneClicks` will emit that MouseEvent as an Event."
 
-##EventStream Composition
+## EventStream Composition
 
 Once an EventStream is created, one can use it to create additional EventStream objects through a process called "composition." Returning to our previous example, knowing when a user clicks is useful. However, what if one only wants to know the `x` and `y` coordinates of that mouse click? This is where composition comes into play:
 ````java
@@ -53,11 +53,11 @@ Once an EventStream is created, one can use it to create additional EventStream 
 EventStream<Point2D> clickCoordinates = sceneClicks.map(event -> new Point2D(event.getX(), event.getY());
 ````
 
-##EventStreams and Memory Leaks
+## EventStreams and Memory Leaks
 
 Now that we've shown a basic example of how to create and compose an `EventStream`, what does one do with it?
 
-###Subscribing to an EventStream
+### Subscribing to an EventStream
 
 When an `EventStream` emits a new Event, one needs to be notified. This is called 'subscribing' to the EventStream. Below is the most basic way to subscribe to an EventStream. Other ways will be covered later.
 ````java
@@ -70,7 +70,7 @@ Rectangle rectangle = new Rectangle();
 clickCoordinates.subscribe(point -> rectangle.relocate(point.getX(), point.getY());
 ````
 
-###Preventing Memory Leaks
+### Preventing Memory Leaks
 
 If you've looked at the API, you'll notice that the `subscribe()` method returns a `Subscription` object. What is that?
 
@@ -105,7 +105,7 @@ Subscription subscription = clicks.subscribe(click -> System.out.println("Mouse 
 subscription.unsubscribe();
 ````
 
-###Managing Subscriptions
+### Managing Subscriptions
 Forgetting to manage the returned `Subscription` object will certainly create a memory leak. So, every time something subscribes to an EventStream, its returned `Subscription` object needs to be stored for later unsubscribing. Now, one might think naïvely that they should do the following:
 ````java
 class SomeClass {
@@ -179,7 +179,7 @@ class SomeClass {
 }
 ````
 
-##Debugging EventStreams using `hook()`
+## Debugging EventStreams using `hook()`
 
 As one creates and composes `EventStream` objects, the "route" Event(s) take may get longer and more complex. ("Route" here describes the path Event(s) take, starting with the initial Event(s) emitted, continuing with the changes, modifications, or manipulations said Event(s) undergo, and ending with their emission from the final `EventStream` object to that stream's subscribers.)
 
