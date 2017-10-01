@@ -1,5 +1,5 @@
-#Guidelines
-###The Process
+# Guidelines
+### The Process
 It's easy to compose EventStream objects. That doesn't mean one will do it **well**. Here's the process one should follow to compose one well:
 
 1. **Define the final EventStream.**
@@ -14,7 +14,7 @@ It's easy to compose EventStream objects. That doesn't mean one will do it **wel
 
     Until the other two steps are accomplished, there's no reason to write any code. If one doesn't follow this model, the developer will waste time trying out various compositions of EventStreams until one actually works.
 
-###Other Helpful Tips
+### Other Helpful Tips
 - **Maximize Composition, Minimize Subscriptions**: 
 
     Only subscribe to EventStreams as needed. Every time one subscribes to an EventStream, it returns an additional Subscription object that needs to be properly managed in order to prevent a memory leak. Create a final EventStream to which one will subscribe and use composition everywhere else.
@@ -29,7 +29,7 @@ It's easy to compose EventStream objects. That doesn't mean one will do it **wel
     Let's say the initial event that gets emitted is the highest part of the stream and the subscription is the lowest part of the stream. If the pathway that an Event will follow has a `conditionOn()` gate somewhere in it, that gate should be as high up the stream as possible. This will prevent unneeded code from running, which wastes time.
 
 # Some Examples
-##Example 1 - Changing a Rectangle's Fill Color
+## Example 1 - Changing a Rectangle's Fill Color
 
 I want a rectangle to change its fill based on a few situations:
 
@@ -54,7 +54,7 @@ Subscription filler = fillChanger.feedTo(rectangle.fillProperty());
 
 **What is the final stream's dependencies?**
 
-###Example 1's Dependencies: The Naive Approach
+### Example 1's Dependencies: The Naive Approach
 
 One way is to say it has 6, one for each scenario. In that case, the final stream would merge all 6 scenario streams, so that `fillChanger` emits the same event as any of its the scenario EventStreams:
 ````java
@@ -97,7 +97,7 @@ EventStream<Paint> scenario6 = combo
     .map(x -> Color.MAROON);
 ````
 
-###Example 1's Dependencies: The Less Boilerplate Approach
+### Example 1's Dependencies: The Less Boilerplate Approach
 
 Let's be honest, the above code is nothing more than taking `combo` and running a few if-condition-then-Color statements.
 
@@ -143,7 +143,7 @@ Subscription filler = combo
     .feedTo(rectangle.fillProperty());
 ````
 
-###EventStream Dependencies: Composing `combo`
+### EventStream Dependencies: Composing `combo`
 
 **What about the dependency `combo`? How does it get constructed?**
 
