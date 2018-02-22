@@ -1,6 +1,6 @@
 This page assumes that the reader has already read [[EventStream Intro and Basic Usage]] and is thus familiar with basic EventStream knowledge.
 
-##Purpose
+## Purpose
 
 This page overviews the various ways one can subscribe to an EventStream. 
 
@@ -19,24 +19,26 @@ public void start(Stage primaryStage) {
 }
 ````
 
-##EventStreams are Lazy!
+## EventStreams are Lazy!
 
 Let's say that sceneClicks was initialized. Then, for the rest of the life of the program, nothing ever subscribes to sceneClicks. If this occurs, there are no memory leaks. What? How!? Because sceneClicks only starts observing its inputs/dependencies when something subscribes to it. 
 **Thus, all EventStream objects observes their inputs/dependencies lazily!**
 
 Let's say the following dashes "---" represents an EventStream and "S" is used to show that something has subscribed, and "#" is used to show that an event should be emitted by the EventStream:
 
+````
 ----1-----2-----3------4------S----5---6----7-8----9---->
+````
 
 `EventStream` objects are [Cold Observables](https://github.com/Reactive-Extensions/RxJS/blob/master/doc/gettingstarted/creating.md#cold-vs-hot-observables) by default, so the subscriber will only get notified of events 5-9. It will never know about events 1-4. There are ways to make EventStream objects appear to be Hot Observables, but that will be covered elsewhere.
 
-#Subscribe-Related methods
+# Subscribe-Related methods
 
 These methods all return a `Subscription` object that should be managed and unsubscribed when no longer needed.
 
-##Basic Subscribe methods
+## Basic Subscribe methods
 
-###The Humble `subscribe` method
+### The Humble `subscribe` method
 
 - **subscribe(Consumer c)**: runs `c` whenever the EventStream emits a new event.
 ````java
@@ -44,7 +46,7 @@ These methods all return a `Subscription` object that should be managed and unsu
     sceneClicks.subscribe(click -> System.out.println("Mouse Event was: " + click.toString());
 ````
 
-###The Auto-Unsubscribe `subscribeFor` methods:
+### The Auto-Unsubscribe `subscribeFor` methods:
 
 These methods unsubscribe after so many events have been emitted from the EventStream.
 
@@ -60,9 +62,9 @@ These methods unsubscribe after so many events have been emitted from the EventS
     sceneClicks.subscribeForOne(click -> System.out.println("I only want to display this message once!")
 ````
 
-##Special-Cases Subscribe methods
+## Special-Cases Subscribe methods
 
-###Feeding a value
+### Feeding a value
 
 Sometimes, one might want to write:
 ````java
@@ -80,7 +82,7 @@ Rather than doing this, one should use the `feedTo()` method:
     widthValues.feedTo(circle.radiusProperty());
 ````
 
-###Pinning an EventStream
+### Pinning an EventStream
 
 Sometimes, one wants an EventStream to observe its inputs/dependencies even when one doesn't want any code to run when an EventStream emits an Event. This would probably be used in EventStream Composition, a topic that will be covered later. In this situation, one would use the `pin()` method.
 
