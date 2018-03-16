@@ -121,7 +121,7 @@ class SomeClass {
         sub2 = two.subscribe(/* stuff */);
         sub3 = three.subscribe(/* stuff */);
         sub4 = four.subscribe(/* stuff */);
-        sub% = five.subscribe(/* stuff */);
+        sub5 = five.subscribe(/* stuff */);
     }
     void dispose() {
         sub1.unsubscribe();
